@@ -37,7 +37,8 @@ const MID_N = 18; // 4.5 h
 const SLOW_N = 36; // 9 h
 const MOM_N = 18; // 4.5 h lookback for momentum
 const WARMUP = Math.max(SLOW_N, MOM_N); // candles before the first trade
-const BUY_HI = 0.008; // trend score above this -> full target weight
+const BUY_HI = 0.006; // trend score above this -> full target weight
+const BUY_HALF = 0.003; // trend score above this -> half target weight
 const SELL_LO = -0.008; // trend score below this -> exit the asset
 const MAX_PER_ASSET = 40; // % of total holdings, per asset
 const MAX_TOTAL = 80; // % of total holdings, across all assets
@@ -183,7 +184,7 @@ class Ledger {
       target = 0;
     } else if (s > BUY_HI) {
       target = MAX_PER_ASSET;
-    } else if (s > BUY_HI / 2) {
+    } else if (s > BUY_HALF) {
       target = Math.max(w, HALF_TARGET);
     } else if (s < SELL_LO) {
       target = 0;
