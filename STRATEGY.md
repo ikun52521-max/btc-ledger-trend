@@ -31,8 +31,8 @@ For each candle the bot:
    All three terms must broadly agree for a strong score; a fast EMA above
    the mid EMA above the slow EMA is an uptrend in BTC terms.
 4. **Sets a target weight** (percent of total holdings E):
-   - `s > +0.6%` → target **40%** of E in that asset (full size);
-   - `s > +0.3%` → target **20%** (half size — scale in as the trend
+   - `s > +0.8%` → target **40%** of E in that asset (full size);
+   - `s > +0.4%` → target **20%** (half size — scale in as the trend
      confirms, rather than jumping in at full size on one candle);
    - `s < −0.8%` → target **0%** (exit the asset);
    - otherwise → **hold** the current weight.
